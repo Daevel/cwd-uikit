@@ -1,11 +1,11 @@
-@import '../../cwd-uikit/src/styles.scss';
+@use '../../cwd-uikit/src/styles/index' as ui;
 
 * {
-  font-family: var(--font-family-base);
+  font-family: 'Inter';
   box-sizing: border-box;
 }
 
 body {
-  background-color: var(--color-background);
+  background-color: white;
   line-height: 1.5;
 }

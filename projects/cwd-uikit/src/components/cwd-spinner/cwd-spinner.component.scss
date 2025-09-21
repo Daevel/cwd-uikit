@@ -1,6 +1,6 @@
-@use 'sass:map';
-@import '../../styles/variables';
-@import '../../styles/colors';
+@use "sass:map";
+@use "../../styles/palette" as palette;
+@use "../../styles/variables" as vars;
 
 .container {
   transform-origin: center;
@@ -8,10 +8,9 @@
   display: block;
 }
 
-// circle
 .loader {
   fill: none;
-  stroke: $spinner-color;
+  stroke: vars.$spinner-color;
   stroke-width: 6;
   stroke-dasharray: 90, 150;
   stroke-dashoffset: 0;
@@ -21,27 +20,25 @@
 
 .overlay {
   position: fixed;
-  top: 0; left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.3); /* trasparente */
-  backdrop-filter: blur(5px); /* effetto vetroso */
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
   z-index: 9999;
-  pointer-events: all; /* blocca click sotto */
+  pointer-events: all;
 }
 
-// colori
-@each $name, $value in $colors {
+@each $name, $shades in palette.$cwd-palette {
   .#{$name} {
-    stroke: $value;
+    stroke: map.get($shades, 500); // shade base
   }
 }
 
-// dimensioni → applicate al container (svg)
-@each $size, $value in $spinner-sizes {
+@each $size, $value in vars.$spinner-sizes {
   .#{$size} {
     width: $value;
     height: $value;
@@ -59,12 +56,10 @@
     stroke-dasharray: 1, 200;
     stroke-dashoffset: 0;
   }
-
   50% {
     stroke-dasharray: 90, 200;
     stroke-dashoffset: -35px;
   }
-
   100% {
     stroke-dashoffset: -125px;
   }

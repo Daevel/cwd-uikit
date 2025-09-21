@@ -1,12 +1,12 @@
-@import "../../styles.scss";
+@use '../../../../cwd-uikit/src/styles/index.scss' as ui;
 
 .my-card {
   max-width: 400px;
   height: auto;
-  background-color: $card-neutral-bg;
-  color: $card-neutral-text;
+  background-color: white;
+  color: black;
   border-radius: 0.7em;
-  border: 3px solid $card-primary-border;
+  border: 3px solid black;
   box-shadow: 0.2em 0.2em #00000022;
   transition: box-shadow 0.2s, transform 0.2s;
   margin: 1em 0;

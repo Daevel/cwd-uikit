@@ -1,4 +1,6 @@
-@import "../../styles";
+@use "../../styles/theme" as theme;
+@use "../../styles/tokens" as tok;
+@use "../../styles/typography" as typo;
 
 :host {
   display: inline-flex;
@@ -9,12 +11,12 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: $card-primary-bg;
-  font-family: $font-family-base;
+  background-color: theme.cwd-color(primary);
+  font-family: typo.$font-family-base;
   padding: 0.6em 1.3em;
-  font-weight: $font-weight-heavy;
-  font-size: $font-size-base;
-  border: 3px solid $card-primary-border;
+  font-weight: typo.$font-weight-heavy;
+  font-size: typo.$font-size-base;
+  border: 3px solid theme.cwd-color(primary, contrast);
   border-radius: 0.4em;
   box-shadow: 0.1em 0.1em rgba(0, 0, 0, 0.1);
   cursor: pointer;
@@ -23,9 +25,9 @@ button {
   /* ---------- Disable Variants ---------- */
   &.disabled,
   &:disabled {
-    background-color: $color-surface !important; // grigio chiaro
-    color: $color-disabled !important;
-    border-color: $color-border !important; // bordo neutro
+    background-color: tok.$color-surface !important;
+    color: tok.$color-disabled !important;
+    border-color: tok.$color-border !important;
     cursor: not-allowed;
     box-shadow: none !important;
     pointer-events: none;
@@ -44,9 +46,9 @@ button {
 
   /* ---------- Position Variants ---------- */
   &.default {
-    background: $card-neutral-bg;
-    color: $card-neutral-text;
-    border: 3px solid $card-neutral-border;
+    background: theme.cwd-color(neutral);
+    color: theme.cwd-color(neutral, contrast);
+    border: 3px solid theme.cwd-color(neutral, 900);
   }
 
   /* ---------- Text Style ---------- */
@@ -61,144 +63,41 @@ button {
       box-shadow: none;
     }
 
-    &.primary {
-      color: $color-primary;
-    }
-
-    &.secondary {
-      color: $color-secondary;
-    }
-
-    &.warn {
-      color: $color-warn;
-    }
-
-    &.danger {
-      color: $color-danger;
-    }
+    &.primary { color: theme.cwd-color(primary); }
+    &.secondary { color: theme.cwd-color(secondary); }
+    &.warn { color: theme.cwd-color(warn); }
+    &.danger { color: theme.cwd-color(danger); }
   }
 
   /* ---------- Filled Style ---------- */
   &.filled {
-    &.filled.primary {
-      background: $card-primary-bg;
-      color: $color-primary-contrast;
-    }
-    &.filled.secondary {
-      background: $card-secondary-bg;
-      color: $color-secondary-contrast;
-    }
-    &.filled.warn {
-      background: $card-warn-bg;
-      color: $color-warn-contrast;
-    }
-    &.filled.danger {
-      background: $card-danger-bg;
-      color: $color-danger-contrast;
-    }
+    &.primary { background: theme.cwd-color(primary); color: theme.cwd-color(primary, contrast); }
+    &.secondary { background: theme.cwd-color(secondary); color: theme.cwd-color(secondary, contrast); }
+    &.warn { background: theme.cwd-color(warn); color: theme.cwd-color(warn, contrast); }
+    &.danger { background: theme.cwd-color(danger); color: theme.cwd-color(danger, contrast); }
   }
 
   /* ---------- Outlined Style ---------- */
   &.outlined {
     background: transparent;
-    border: 3px solid $color-primary-contrast;
-    color: $color-primary-contrast;
+    border: 3px solid theme.cwd-color(primary, contrast);
+    color: theme.cwd-color(primary, contrast);
     box-shadow: none;
 
-    &.outlined.primary {
-      border: 3px solid $color-primary;
-      color: $color-primary;
-    }
-    &.outlined.secondary {
-      border: 3px solid $color-secondary;
-      color: $color-secondary;
-    }
-    &.outlined.warn {
-      border: 3px solid $color-warn;
-      color: $color-warn;
-    }
-    &.outlined.danger {
-      border: 3px solid $color-danger;
-      color: $color-danger;
-    }
+    &.primary { border-color: theme.cwd-color(primary); color: theme.cwd-color(primary); }
+    &.secondary { border-color: theme.cwd-color(secondary); color: theme.cwd-color(secondary); }
+    &.warn { border-color: theme.cwd-color(warn); color: theme.cwd-color(warn); }
+    &.danger { border-color: theme.cwd-color(danger); color: theme.cwd-color(danger); }
   }
 
-  /* ---------- Color Variants ---------- */
-  &.primary {
-    color: $color-primary-contrast;
-    --btn-color: $color-primary;
-  }
-
-  &.secondary {
-    color: $color-primary-contrast;
-    --btn-color: $color-secondary;
-  }
-
-  &.warn {
-    color: $color-warn-contrast;
-    --btn-color: $color-warn;
-  }
-
-  &.danger {
-    color: $color-danger-contrast;
-    --btn-color: $color-danger;
-  }
-
-  /* ---------- Filled overrides ---------- */
-  &.filled.primary {
-    background: $card-primary-bg;
-    color: $card-primary-text;
-  }
-  &.filled.secondary {
-    background: $card-secondary-bg;
-    color: $card-secondary-text;
-  }
-  &.filled.warn {
-    background: $card-warn-bg;
-    color: $card-warn-text;
-  }
-  &.filled.danger {
-    background: $card-danger-bg;
-    color: $card-danger-text;
-  }
-
-  /* ---------- Outlined overrides ---------- */
-  &.outlined.primary {
-    color: $card-primary-text;
-  }
-  &.outlined.secondary {
-    color: $card-secondary-text;
-  }
-  &.outlined.warn {
-    color: $card-warn-text;
-  }
-  &.outlined.danger {
-    color: $card-danger-text;
-  }
-
-  /* ---------- Disabled overrides ---------- */
+  /* ---------- Disabled Overrides ---------- */
   &.disabled.filled,
   &.disabled.outlined,
-  &.disabled.text,
-  &.disabled.primary,
-  &.disabled.secondary,
-  &.disabled.warn,
-  &.disabled.danger {
-    background-color: $color-surface !important;
-    color: $color-disabled !important;
-    border-color: $color-border !important;
+  &.disabled.text {
+    background-color: tok.$color-surface !important;
+    color: tok.$color-disabled !important;
+    border-color: tok.$color-border !important;
     box-shadow: none !important;
-  }
-
-  /* ---------- Interaction States ---------- */
-  &:hover {
-    transform: translate(-0.05em, -0.05em);
-    box-shadow: 0.15em 0.15em rgba(0, 0, 0, 0.1);
-  }
-
-  &:active {
-    transform: translate(0.05em, 0.05em);
-    box-shadow: 0.05em 0.05em rgba(0, 0, 0, 0.1);
   }
 
   /* ---------- Children ---------- */

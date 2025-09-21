@@ -1,14 +1,16 @@
-@import "../../styles";
+@use "../../styles/theme" as theme;
+@use "../../styles/tokens" as tok;
+@use "../../styles/typography" as typo;
 
 :host {
   display: block;
 }
 
 .card {
-  background-color: $card-neutral-bg;
-  color: $card-neutral-text;
+  background-color: theme.cwd-color(neutral);
+  color: tok.$color-text;
   border-radius: 0.7em;
-  border: 3px solid $card-primary-border;
+  border: 3px solid theme.cwd-color(primary);
   box-shadow: 0.2em 0.2em rgba(0, 0, 0, 0.13);
   transition: box-shadow 0.2s, transform 0.2s;
   margin: 1.5em 0;
@@ -17,27 +19,27 @@
 
   /* ---------- Color Variants ---------- */
   &.cwd-card--primary {
-    background-color: $card-primary-bg;
-    border-color: $card-primary-border;
-    color: $color-text;
+    background-color: theme.cwd-color(primary);
+    border-color: theme.cwd-color(primary);
+    color: theme.cwd-contrast(primary);
   }
 
   &.cwd-card--secondary {
-    background-color: $card-secondary-bg;
-    border-color: $card-primary-border;
-    color: $card-secondary-text;
+    background-color: theme.cwd-color(secondary);
+    border-color: theme.cwd-color(secondary);
+    color: theme.cwd-contrast(secondary);
   }
 
   &.cwd-card--warn {
-    background-color: $card-warn-bg;
-    border-color: $card-warn-border;
-    color: $card-warn-text;
+    background-color: theme.cwd-color(warn);
+    border-color: theme.cwd-color(warn);
+    color: theme.cwd-contrast(warn);
   }
 
   &.cwd-card--danger {
-    background-color: $card-danger-bg;
-    border-color: $card-primary-border;
-    color: $card-danger-text;
+    background-color: theme.cwd-color(danger);
+    border-color: theme.cwd-color(danger);
+    color: theme.cwd-contrast(danger);
   }
 
   /* ---------- Size Variants ---------- */
@@ -58,7 +60,7 @@
 
   &:hover {
     transform: translate(-0.07em, -0.07em) scale(1.01);
-    box-shadow: $card-shadow-hover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
 }
 
@@ -74,17 +76,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5em;
-  margin-bottom: 1.5em; // margine maggiore tra header e body
+  margin-bottom: 1.5em;
 }
 
 .card-body {
-  margin-bottom: 2.5em; // margine maggiore tra body e footer
+  margin-bottom: 2.5em;
 }
 
 .card-footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: 1.5em; // margine superiore per più respiro
+  margin-top: 1.5em;
 
   > [card-footer] {
     display: flex;

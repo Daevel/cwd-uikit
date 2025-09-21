@@ -1,32 +1,19 @@
-@import './colors';
+@use './tokens' as *;
 
-//* cwd-fab component styles
-
-$fab-small-size: 32px;
-$fab-small-font: 1rem;
-
-$fab-medium-size: 56px;
-$fab-medium-font: 1.6rem;
-
-$fab-large-size: 72px;
-$fab-large-font: 2rem;
-
-//* cwd-spinner component styles
-
-$spinner-small-size: 32px;
-$spinner-medium-size: 56px;
-$spinner-large-size: 72px;
-$spinner-color: $color-primary;
-
-$spinner-sizes: (
-  small: $spinner-small-size,
-  medium: $spinner-medium-size,
-  big: $spinner-large-size
+$fab-sizes: (
+  small: 32px,
+  medium: 56px,
+  large: 72px
 );
 
-//* cwd-slide-toggle component styles
+$spinner-sizes: (
+  small: 32px,
+  medium: 56px,
+  big: 72px
+);
+
+$spinner-color: $color-primary;
 
 $toggle-color-idle-position: $color-primary-contrast;
 $toggle-color-bg-idle-position: $color-surface;
 $toggle-color-bg-switched-position: $color-primary;
-

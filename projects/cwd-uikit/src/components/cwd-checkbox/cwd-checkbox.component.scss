@@ -1,4 +1,6 @@
-@import "../../styles.scss";
+@use "../../styles/theme" as theme;
+@use "../../styles/tokens" as tok;
+@use "../../styles/typography" as typo;
 
 :host {
   display: inline-flex;
@@ -6,7 +8,7 @@
 }
 
 .container {
-  $input-out-of-focus: #fffbe6;
+  $input-out-of-focus: theme.cwd-color(neutral, 100);
   position: relative;
   cursor: pointer;
   display: inline-flex;
@@ -24,7 +26,7 @@
     width: 22px;
     height: 22px;
     position: relative;
-    border: 2px solid $color-text;
+    border: 2px solid theme.cwd-color(neutral, 900);
     border-radius: 4px;
     background-color: $input-out-of-focus;
     box-shadow: 0.1em 0.1em;
@@ -32,8 +34,8 @@
   }
 
   input:checked ~ .checkmark {
-    background-color: $color-primary;
-    border-color: $color-primary;
+    background-color: theme.cwd-color(primary);
+    border-color: theme.cwd-color(primary);
   }
 
   .checkmark:after {
@@ -44,20 +46,21 @@
     top: 2px;
     left: 6px;
     display: none;
-    border: solid $color-text;
+    border: solid theme.cwd-color(neutral, 900);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
 
   input:checked ~ .checkmark:after {
     display: block;
+    border-color: theme.cwd-color(primary, contrast);
   }
 
   /* ---------- Label ---------- */
   .label-text {
-    font-size: 1rem;
-    color: $color-text;
-    font-weight: 500;
+    font-size: typo.$font-size-base;
+    color: theme.cwd-color(neutral, 900);
+    font-weight: typo.$font-weight-medium;
   }
 
   /* ---------- Interaction States ---------- */
@@ -78,66 +81,66 @@
     pointer-events: none;
 
     .checkmark {
-      background-color: $color-surface;
-      border-color: $color-border;
+      background-color: theme.cwd-color(neutral, 100);
+      border-color: theme.cwd-color(neutral, 500);
       box-shadow: none;
     }
 
     .label-text {
-      color: $color-disabled;
+      color: theme.cwd-color(neutral, 500);
     }
   }
 
   /* ---------- Color Variants ---------- */
   &.primary {
     .checkmark {
-      border-color: $color-primary;
+      border-color: theme.cwd-color(primary);
     }
     input:checked ~ .checkmark {
-      background-color: $color-primary;
-      border-color: $color-primary;
+      background-color: theme.cwd-color(primary);
+      border-color: theme.cwd-color(primary);
     }
     input:checked ~ .checkmark:after {
-      border-color: $color-primary-contrast;
+      border-color: theme.cwd-color(primary, contrast);
     }
   }
 
   &.secondary {
     .checkmark {
-      border-color: $color-secondary;
+      border-color: theme.cwd-color(secondary);
     }
     input:checked ~ .checkmark {
-      background-color: $color-secondary;
-      border-color: $color-secondary;
+      background-color: theme.cwd-color(secondary);
+      border-color: theme.cwd-color(secondary);
     }
     input:checked ~ .checkmark:after {
-      border-color: $color-secondary-contrast;
+      border-color: theme.cwd-color(secondary, contrast);
     }
   }
 
   &.warn {
     .checkmark {
-      border-color: $color-warn;
+      border-color: theme.cwd-color(warn);
     }
     input:checked ~ .checkmark {
-      background-color: $color-warn;
-      border-color: $color-warn;
+      background-color: theme.cwd-color(warn);
+      border-color: theme.cwd-color(warn);
     }
     input:checked ~ .checkmark:after {
-      border-color: $color-warn-contrast;
+      border-color: theme.cwd-color(warn, contrast);
     }
   }
 
   &.danger {
     .checkmark {
-      border-color: $color-danger;
+      border-color: theme.cwd-color(danger);
     }
     input:checked ~ .checkmark {
-      background-color: $color-danger;
-      border-color: $color-danger;
+      background-color: theme.cwd-color(danger);
+      border-color: theme.cwd-color(danger);
     }
     input:checked ~ .checkmark:after {
-      border-color: $color-danger-contrast;
+      border-color: theme.cwd-color(danger, contrast);
     }
   }
 

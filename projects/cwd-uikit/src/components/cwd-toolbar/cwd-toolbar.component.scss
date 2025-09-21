@@ -1,12 +1,14 @@
-@import "../../styles";
+@use "../../styles/theme" as theme;
+@use "../../styles/tokens" as tok;
+@use "../../styles/variables" as vars;
 
 :host {
   display: block;
 }
 
 .toolbar {
-  background-color: $card-primary-bg;
-  border-color: $color-primary-contrast;
+  background-color: theme.cwd-color(primary);
+  border-color: theme.cwd-color(primary, contrast);
   color: white;
   border-radius: 0.7em;
   border: 3px solid #0e0e0e;

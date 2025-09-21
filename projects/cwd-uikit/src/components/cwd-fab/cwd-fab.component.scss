@@ -1,4 +1,6 @@
-@import "../../styles";
+@use "../../styles/theme" as theme;
+@use "../../styles/variables" as vars;
+@use "../../styles/tokens" as tok;
 
 .cwd-fab {
   position: relative;
@@ -6,18 +8,18 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: $color-primary;
-  border: 3px solid $color-primary-contrast;
+  background: theme.cwd-color(primary);
+  border: 3px solid theme.cwd-color(primary, contrast);
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.15s ease;
-  box-shadow: 0 4px 8px rgba($color-primary-contrast, 0.4);
+  box-shadow: 0 4px 8px rgba(theme.cwd-color(primary, contrast), 0.4);
 
   /* ---------- Disable Variants ---------- */
   &.disabled,
   &:disabled {
-    background-color: $color-surface !important; 
-    color: $color-disabled !important;
-    border-color: $color-border !important;
+    background-color: theme.cwd-color(neutral, 100) !important;
+    color: theme.cwd-color(neutral, 500) !important;
+    border-color: theme.cwd-color(neutral, 900) !important;
     cursor: not-allowed;
     box-shadow: none !important;
     pointer-events: none;
@@ -37,170 +39,90 @@
     }
 
     &.primary {
-      color: $color-primary;
+      color: theme.cwd-color(primary);
     }
-
     &.secondary {
-      color: $color-secondary;
+      color: theme.cwd-color(secondary);
     }
-
     &.warn {
-      color: $color-warn;
+      color: theme.cwd-color(warn);
     }
-
     &.danger {
-      color: $color-danger;
+      color: theme.cwd-color(danger);
     }
   }
 
   /* ---------- Filled Style ---------- */
   &.filled {
-    &.filled.primary {
-      background: $card-primary-bg;
-      color: $color-primary-contrast;
+    &.primary {
+      background: theme.cwd-color(primary);
+      color: theme.cwd-contrast(primary);
     }
-    &.filled.secondary {
-      background: $card-secondary-bg;
-      color: $color-secondary-contrast;
+    &.secondary {
+      background: theme.cwd-color(secondary);
+      color: theme.cwd-contrast(secondary);
     }
-    &.filled.warn {
-      background: $card-warn-bg;
-      color: $color-warn-contrast;
+    &.warn {
+      background: theme.cwd-color(warn);
+      color: theme.cwd-contrast(warn);
     }
-    &.filled.danger {
-      background: $card-danger-bg;
-      color: $color-danger-contrast;
+    &.danger {
+      background: theme.cwd-color(danger);
+      color: theme.cwd-contrast(danger);
     }
   }
 
   /* ---------- Outlined Style ---------- */
   &.outlined {
     background: transparent;
-    border: 3px solid $color-primary-contrast;
-    color: $color-primary-contrast;
+    border: 3px solid theme.cwd-contrast(primary);
+    color: theme.cwd-contrast(primary);
     box-shadow: none;
 
-    &.outlined.primary {
-      border: 3px solid $color-primary;
-      color: $color-primary;
+    &.primary {
+      border-color: theme.cwd-color(primary);
+      color: theme.cwd-color(primary);
     }
-    &.outlined.secondary {
-      border: 3px solid $color-secondary;
-      color: $color-secondary;
+    &.secondary {
+      border-color: theme.cwd-color(secondary);
+      color: theme.cwd-color(secondary);
     }
-    &.outlined.warn {
-      border: 3px solid $color-warn;
-      color: $color-warn;
+    &.warn {
+      border-color: theme.cwd-color(warn);
+      color: theme.cwd-color(warn);
     }
-    &.outlined.danger {
-      border: 3px solid $color-danger;
-      color: $color-danger;
+    &.danger {
+      border-color: theme.cwd-color(danger);
+      color: theme.cwd-color(danger);
     }
   }
 
-  /* ---------- Color Variants ---------- */
-  &.primary {
-    color: $color-primary-contrast;
-    --btn-color: $color-primary;
-  }
-
-  &.secondary {
-    color: $color-primary-contrast;
-    --btn-color: $color-secondary;
-  }
-
-  &.warn {
-    color: $color-warn-contrast;
-    --btn-color: $color-warn;
-  }
-
-  &.danger {
-    color: $color-danger-contrast;
-    --btn-color: $color-danger;
-  }
-
+  /* ---------- Size Variants ---------- */
   &.small {
-    width: $fab-small-size;
-    height: $fab-small-size;
-    font-size: $fab-small-font;
+    width: tok.$fab-small-size;
+    height: tok.$fab-small-size;
+    font-size: tok.$fab-small-font;
   }
 
-  /* ---------- Filled overrides ---------- */
-  &.filled.primary {
-    background: $card-primary-bg;
-    color: $card-primary-text;
-  }
-  &.filled.secondary {
-    background: $card-secondary-bg;
-    color: $card-secondary-text;
-  }
-  &.filled.warn {
-    background: $card-warn-bg;
-    color: $card-warn-text;
-  }
-  &.filled.danger {
-    background: $card-danger-bg;
-    color: $card-danger-text;
+  &.medium {
+    width: tok.$fab-medium-size;
+    height: tok.$fab-medium-size;
+    font-size: tok.$fab-medium-font;
   }
 
-  /* ---------- Outlined overrides ---------- */
-  &.outlined.primary {
-    color: $card-primary-text;
-  }
-  &.outlined.secondary {
-    color: $card-secondary-text;
-  }
-  &.outlined.warn {
-    color: $card-warn-text;
-  }
-  &.outlined.danger {
-    color: $card-danger-text;
-  }
-
-  /* ---------- Disabled overrides ---------- */
-  &.disabled.filled,
-  &.disabled.outlined,
-  &.disabled.text,
-  &.disabled.primary,
-  &.disabled.secondary,
-  &.disabled.warn,
-  &.disabled.danger {
-    background-color: $color-surface !important;
-    color: $color-disabled !important;
-    border-color: $color-border !important;
-    box-shadow: none !important;
+  &.large {
+    width: tok.$fab-large-size;
+    height: tok.$fab-large-size;
+    font-size: tok.$fab-large-font;
   }
 
   /* ---------- Interaction States ---------- */
   &:hover {
     transform: translate(-0.05em, -0.05em);
-    box-shadow: 0.15em 0.15em rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 12px rgba(theme.cwd-color(primary, contrast), 0.5);
   }
-
   &:active {
     transform: translate(0.05em, 0.05em);
-    box-shadow: 0.05em 0.05em rgba(0, 0, 0, 0.1);
-  }
-
-  &.medium {
-    width: $fab-medium-size;
-    height: $fab-medium-size;
-    font-size: $fab-medium-font;
-  }
-
-  &.large {
-    width: $fab-large-size;
-    height: $fab-large-size;
-    font-size: $fab-large-font;
-  }
-
-  &:hover {
-    transform: translate(-0.05em, -0.05em);
-    box-shadow: 0 6px 12px rgba($color-primary-contrast, 0.5);
-  }
-
-  &:active {
-    transform: translate(0.05em, 0.05em);
-    box-shadow: 0 2px 4px rgba($color-primary-contrast, 0.3);
+    box-shadow: 0 2px 4px rgba(theme.cwd-color(primary, contrast), 0.3);
   }
 }

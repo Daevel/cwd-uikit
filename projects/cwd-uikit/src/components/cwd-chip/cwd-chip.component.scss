@@ -1,21 +1,23 @@
-@import '../../styles';
+@use '../../styles/theme' as theme;
+@use '../../styles/tokens' as tok;
+@use '../../styles/typography' as typo;
 
 :host {
   display: inline-flex;
   margin: 0.2em;
-  font-family: var(--font-family-base);
+  font-family: typo.$font-family-base;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: .3em .7em;
-  border: 3px solid black;
+  padding: 0.3em 0.7em;
+  border: 3px solid theme.cwd-color(neutral, 900);
   border-radius: 50px;
-  font-size: $font-size-base;
-  font-weight: $font-weight-heavy;
-  background-color: $color-surface;
-  color: var(--chip-text, #333);
+  font-size: typo.$font-size-base;
+  font-weight: typo.$font-weight-heavy;
+  background-color: theme.cwd-color(neutral, 100);
+  color: var(--chip-text, theme.cwd-color(neutral, 900));
   transition: all 0.2s ease;
   cursor: pointer;
 
@@ -24,8 +26,10 @@
   }
 
   &.selected {
-    background-color: var(--chip-selected-bg, var(--color-primary, #6200ee));
-    color: var(--chip-selected-text, #fff);
+    background-color: var(
+      --chip-selected-bg,
+      theme.cwd-color(primary)
+    );
+    color: var(--chip-selected-text, theme.cwd-color(primary, contrast));
   }
-
 }

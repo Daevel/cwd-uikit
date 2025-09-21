@@ -1,6 +1,1 @@
-@import './styles/typography';
-@import './styles/colors';
-@import './styles/theme';
-@import './styles/variables';
-
-@import './styles/directives/tooltip';
+@use './styles/index' as *;

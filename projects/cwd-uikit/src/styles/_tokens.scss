@@ -1,0 +1,41 @@
+@use "sass:map";
+@use "./palette" as pal;
+
+// Primary
+$color-primary: map.get(map.get(pal.$cwd-palette, primary), 500);
+$color-primary-dark: map.get(map.get(pal.$cwd-palette, primary), 700);
+$color-primary-contrast: map.get(map.get(pal.$cwd-palette, primary), contrast);
+
+// Secondary
+$color-secondary: map.get(map.get(pal.$cwd-palette, secondary), 500);
+$color-secondary-dark: map.get(map.get(pal.$cwd-palette, secondary), 700);
+$color-secondary-contrast: map.get(map.get(pal.$cwd-palette, secondary), contrast);
+
+// Neutral
+$color-neutral: map.get(map.get(pal.$cwd-palette, neutral), 500);
+$color-surface: map.get(map.get(pal.$cwd-palette, neutral), 100);
+$color-text: map.get(map.get(pal.$cwd-palette, neutral), 900);
+$color-neutral-contrast: map.get(map.get(pal.$cwd-palette, neutral), contrast);
+$color-border: map.get(map.get(pal.$cwd-palette, neutral), 900);
+$color-disabled: map.get(map.get(pal.$cwd-palette, neutral), 500);
+
+// Warn
+$color-warn: map.get(map.get(pal.$cwd-palette, warn), 500);
+$color-warn-dark: map.get(map.get(pal.$cwd-palette, warn), 700);
+$color-warn-contrast: map.get(map.get(pal.$cwd-palette, warn), contrast);
+
+// Danger
+$color-danger: map.get(map.get(pal.$cwd-palette, danger), 500);
+$color-danger-dark: map.get(map.get(pal.$cwd-palette, danger), 700);
+$color-danger-contrast: map.get(map.get(pal.$cwd-palette, danger), contrast);
+
+// FAB sizes
+$fab-small-size: 2.5rem !default;
+$fab-small-font: 0.875rem !default;
+
+$fab-medium-size: 3.5rem !default;
+$fab-medium-font: 1rem !default;
+
+$fab-large-size: 4.5rem !default;
+$fab-large-font: 1.125rem !default;
+

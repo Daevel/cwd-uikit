@@ -1,53 +1,35 @@
-@import '@fontsource/inter/index.css';
-@import './colors.scss';
-@import './typography.scss';
+@use 'sass:map';
+@use './palette' as palette;
+@use './tokens' as tokens;
+
+@function cwd-color($palette, $shade: 500) {
+  @return map.get(map.get(palette.$cwd-palette, $palette), $shade);
+}
+
+@function cwd-contrast($palette) {
+  @return map.get(map.get(palette.$cwd-palette, $palette), contrast);
+}
 
 :root {
-  // Palette base
-  --color-primary: #{$color-primary};
-  --color-primary-contrast: #{$color-primary-contrast};
-  --color-secondary: #{$color-secondary};
-  --color-secondary-contrast: #{$color-secondary-contrast};
-  --color-warn: #{$color-warn};
-  --color-warn-contrast: #{$color-warn-contrast};
-  --color-danger: #{$color-danger};
-  --color-danger-contrast: #{$color-danger-contrast};
-  --color-surface: #{$color-surface};
-  --color-border: #{$color-border};
-  --color-text: #{$color-text};
-  --color-muted: #{$color-disabled};
+  // palette
+  --color-primary: #{tokens.$color-primary};
+  --color-primary-contrast: #{tokens.$color-primary-contrast};
 
-  // Typography (generate from SCSS)
-  --font-family-base: #{$font-family-base};
-  --font-size-base: #{$font-size-base};
-  --font-weight-base: #{$font-weight-regular};
+  --color-secondary: #{tokens.$color-secondary};
+  --color-secondary-contrast: #{tokens.$color-secondary-contrast};
 
-  // Card generico
-  --cwd-card-bg: var(--color-primary);
-  --cwd-card-border: var(--color-border);
+  --color-warn: #{tokens.$color-warn};
+  --color-warn-contrast: #{tokens.$color-warn-contrast};
+
+  --color-danger: #{tokens.$color-danger};
+  --color-danger-contrast: #{tokens.$color-danger-contrast};
+
+  --color-surface: #{tokens.$color-surface};
+  --color-border: #{tokens.$color-border};
+  --color-text: #{tokens.$color-text};
+  --color-muted: #{tokens.$color-disabled};
+
+  // tokens extra
   --cwd-card-radius: 0.75rem;
   --cwd-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  --cwd-card-shadow-hover: #{$card-shadow-hover};
-  --cwd-card-padding: 1.25rem;
-
-  // Card themes
-  --card-primary-bg: #{$card-primary-bg};
-  --card-primary-border: #{$card-primary-border};
-  --card-primary-text: #{$card-primary-text};
-
-  --card-secondary-bg: #{$card-secondary-bg};
-  --card-secondary-border: #{$card-secondary-border};
-  --card-secondary-text: #{$card-secondary-text};
-
-  --card-warn-bg: #{$card-warn-bg};
-  --card-warn-border: #{$card-warn-border};
-  --card-warn-text: #{$card-warn-text};
-
-  --card-danger-bg: #{$card-danger-bg};
-  --card-danger-border: #{$card-danger-border};
-  --card-danger-text: #{$card-danger-text};
-
-  --card-neutral-bg: #{$card-neutral-bg};
-  --card-neutral-border: #{$card-neutral-border};
-  --card-neutral-text: #{$card-neutral-text};
 }
