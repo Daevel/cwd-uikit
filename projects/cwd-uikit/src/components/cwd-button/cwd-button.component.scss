@@ -110,6 +110,8 @@ button {
   cwd-badge {
     position: absolute;
     pointer-events: none;
+    top: 0;
+    right: -1rem;
   }
 
   .icon-left {
